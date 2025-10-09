@@ -76,7 +76,7 @@ class RenderContext
     end
 
     url = "/" + url unless url[0] == "/"
-    url
+    "#{URL_PREFIX}#{url}"
   end
 
   RAW_DATA_PREFIX = ENV.fetch('RAW_DATA_PREFIX', 'https://raw.githubusercontent.com/rubybench/benchmark-data/refs/heads/main')
