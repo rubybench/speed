@@ -9,6 +9,9 @@ require "ostruct"
 require "sass-embedded"
 require "shellwords"
 
+# TODO: Make it "" once we set a custom domain in the repository
+URL_PREFIX = "/speed"
+
 REPO_DIR = File.expand_path("../../", __dir__)
 
 def find_dir(path)
@@ -120,7 +123,7 @@ class RenderContext
     path = "assets/#{asset}"
     path += ".scss" if asset.end_with?(".css")
     hash = Digest::MD5.file(File.expand_path(path, File.dirname(__dir__))).hexdigest[0..8]
-    "/assets/#{asset}?#{hash}"
+    "#{URL_PREFIX}/assets/#{asset}?#{hash}"
   end
 
   def configure_args(args)
